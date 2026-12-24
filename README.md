@@ -1,35 +1,47 @@
-# OpenWeather API – Postman
+# Počasí v Postmanu · OpenWeather API
 
-Výukový projekt API testování meteorologických dat pomocí Postmanu a OpenWeather API. Obsahuje původní kolekce požadavků GET a uložené příklady odpovědí.
+Na příkladu Ostravy si vyzkoušíš, jak se ze souřadnic stane požadavek na počasí a jak v odpovědi najdeš teplotu. Hlavní kolekce obsahuje 9 požadavků GET a 11 uložených odpovědí.
 
-## Kolekce
+## První pokus bez klíče
 
-| Soubor | Obsah |
+1. Stáhni [hlavní kolekci](collections/openweathermap-complete.postman_collection.json) přes **Download raw file** na GitHubu.
+2. V Postmanu zvol **Import** a vyber stažený soubor.
+3. Rozbal **01 · Aktuální počasí · Ostrava** a otevři uložený příklad odpovědi. Pro tento krok nemusíš stisknout **Send**.
+
+V části **Body** najdeš tyto hodnoty z historického příkladu.
+
+| Pole v JSON | Hodnota | Význam |
+| --- | --- | --- |
+| `name` | Ostrava | Místo, které API přiřadilo souřadnicím |
+| `main.temp` | 302,11 K | Teplota v kelvinech. Po odečtení 273,15 vyjde 28,96 °C. |
+| `main.humidity` | 58 | Relativní vlhkost v procentech |
+
+## Jak získat aktuální počasí
+
+1. V **Variables** nastav vlastní klíč do místní hodnoty `OPENWEATHER_API_KEY`. Klíč nesdílej ani neukládej do GitHubu.
+2. V požadavku **01** otevři **Params**. Parametry `lat` a `lon` určují polohu. Přidej `units` s hodnotou `metric`, pokud chceš teplotu rovnou ve °C.
+3. Klepni na **Send**. Při odpovědi **200 OK** zkontroluj město a jednotky. U metrické odpovědi už nic neodečítej.
+
+## Další pokusy
+
+| Číslo | Co ověřit |
 | --- | --- |
-| [openweathermap-complete.postman_collection.json](collections/openweathermap-complete.postman_collection.json) | Nejúplnější zachovaný export: 9 požadavků a 11 uložených odpovědí. Doporučený výchozí bod. |
-| [openweathermap-2323.postman_collection.json](collections/archive/openweathermap-2323.postman_collection.json) | Alternativní export: 9 požadavků, 2 odpovědi. |
-| [openweathermap-original.postman_collection.json](collections/archive/openweathermap-original.postman_collection.json) | Původní export: 7 požadavků bez uložených odpovědí. |
-| [openweathermap-postmani.postman_collection.json](collections/archive/openweathermap-postmani.postman_collection.json) | Alternativní export: 7 požadavků, 2 odpovědi. |
+| 02 | Zpětné geokódování převádí souřadnice na název místa. |
+| 03–04 | Porovnej zápis souřadnic s tečkou a čárkou. Jde o různá místa. Pro přesný test použij stejné hodnoty a změň jen oddělovač. I při stavu 200 ověř vrácené souřadnice. |
+| 05 | Český popis počasí přes `lang=cz`. Uložený příklad 401 ukazuje problém s přístupem k One Call. |
+| 06–08 | Denní souhrny pro konkrétní data. |
+| 09 | Historické počasí pro čas zadaný v sekundách od začátku unixové epochy. |
 
-Zachovány jsou všechny čtyři exporty. Archiv představuje alternativní verze kolekcí, nikoli odlišné produkční systémy.
+Při **401** ověř místní hodnotu klíče a oprávnění k dané službě. [One Call 3.0](https://openweathermap.org/api/one-call-3) může vyžadovat samostatné předplatné. Pro první pokus stačí [aktuální počasí](https://openweathermap.org/current).
 
-## Co požadavky pokrývají
+Uložené příklady pocházejí z původních exportů a mohou obsahovat starší adresy nebo parametry. Pro živé volání používej očíslované požadavky v hlavní kolekci.
 
-- Aktuální počasí a One Call.
-- Denní agregace a historická data podle časového razítka.
-- Zpětné geokódování a jazykové varianty.
-- Varianty souřadnic včetně neobvyklých vstupů vhodných k ověření validace.
+## Archiv
 
-## Použití
+Tři [starší kolekce](collections/archive/) slouží k porovnání. Pro běžnou práci stačí importovat hlavní kolekci.
 
-1. Naimportujte vybraný soubor `.postman_collection.json` do Postmanu.
-2. V proměnných kolekce nastavte vlastní hodnotu `OPENWEATHER_API_KEY` pouze lokálně; nesdílejte ji ani ji neexportujte do Gitu.
-3. Vyberte požadavek a spusťte jej v rámci svého oprávnění a limitů API.
-4. Porovnejte stavový kód, strukturu a hodnoty odpovědi s příslušným uloženým příkladem, pokud existuje.
-
-Dostupnost jednotlivých endpointů závisí na aktuálním API přístupu. Uložené odpovědi jsou historické příklady, nikoli aktuální meteorologická data. Kolekce nebyly při reorganizaci živě spuštěny.
-
-## Mapa původních souborů
+<details>
+<summary>Původní názvy souborů</summary>
 
 | Původní název | Nová cesta |
 | --- | --- |
@@ -37,6 +49,8 @@ Dostupnost jednotlivých endpointů závisí na aktuálním API přístupu. Ulo�
 | `API weathers ZD, ZŠ.postman2323_collection.json` | `collections/archive/openweathermap-2323.postman_collection.json` |
 | `API weathers ZD, ZŠ.postman_collection.json` | `collections/archive/openweathermap-original.postman_collection.json` |
 | `API weathers ZD, ZŠ.postmani_collection.json` | `collections/archive/openweathermap-postmani.postman_collection.json` |
+
+</details>
 
 ## Bezpečnost
 
