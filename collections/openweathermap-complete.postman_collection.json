@@ -1,14 +1,244 @@
 {
 	"info": {
 		"_postman_id": "b68fb5ba-51c9-4eab-8c66-cec7e35ed7a0",
-		"name": "API weathers ZD, ZŠ",
+		"name": "OpenWeather | Počasí a testování API",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "34145623",
 		"_collection_link": "https://interstellar-space-73680.postman.co/workspace/a6b919d1-d196-4fc4-b1c8-193a5bee4a10/collection/34145623-b68fb5ba-51c9-4eab-8c66-cec7e35ed7a0?action=share&source=collection_link&creator=34145623"
 	},
 	"item": [
 		{
-			"name": "ZD,ZŠ, DESETINNE ČÍSLO",
+			"name": "01 · Aktuální počasí · Ostrava",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.openweathermap.org/data/2.5/weather?lat=49.835556&lon=18.2925&appid={{OPENWEATHER_API_KEY}}",
+					"protocol": "https",
+					"host": [
+						"api",
+						"openweathermap",
+						"org"
+					],
+					"path": [
+						"data",
+						"2.5",
+						"weather"
+					],
+					"query": [
+						{
+							"key": "lat",
+							"value": "49.835556"
+						},
+						{
+							"key": "lon",
+							"value": "18.2925"
+						},
+						{
+							"key": "appid",
+							"value": "{{OPENWEATHER_API_KEY}}"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "https://api.openweathermap.org/data/2.5/weather?lat=49.835556&lon=18.2925&appid={{OPENWEATHER_API_KEY}}",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.openweathermap.org/data/2.5/weather?lat=49.835556&lon=18.2925&appid={{OPENWEATHER_API_KEY}}",
+							"protocol": "https",
+							"host": [
+								"api",
+								"openweathermap",
+								"org"
+							],
+							"path": [
+								"data",
+								"2.5",
+								"weather"
+							],
+							"query": [
+								{
+									"key": "lat",
+									"value": "49.835556"
+								},
+								{
+									"key": "lon",
+									"value": "18.2925"
+								},
+								{
+									"key": "appid",
+									"value": "{{OPENWEATHER_API_KEY}}"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Server",
+							"value": "openresty"
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 21 Jun 2024 17:21:58 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "518"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "X-Cache-Key",
+							"value": "/data/2.5/weather?lat=49.84&lon=18.29"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Access-Control-Allow-Methods",
+							"value": "GET, POST"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"coord\": {\n        \"lon\": 18.2925,\n        \"lat\": 49.8356\n    },\n    \"weather\": [\n        {\n            \"id\": 801,\n            \"main\": \"Clouds\",\n            \"description\": \"few clouds\",\n            \"icon\": \"02d\"\n        }\n    ],\n    \"base\": \"stations\",\n    \"main\": {\n        \"temp\": 302.11,\n        \"feels_like\": 303.82,\n        \"temp_min\": 300.65,\n        \"temp_max\": 303.01,\n        \"pressure\": 1010,\n        \"humidity\": 58,\n        \"sea_level\": 1010,\n        \"grnd_level\": 983\n    },\n    \"visibility\": 10000,\n    \"wind\": {\n        \"speed\": 1.97,\n        \"deg\": 194,\n        \"gust\": 4.32\n    },\n    \"clouds\": {\n        \"all\": 17\n    },\n    \"dt\": 1718990518,\n    \"sys\": {\n        \"type\": 2,\n        \"id\": 47767,\n        \"country\": \"CZ\",\n        \"sunrise\": 1718937504,\n        \"sunset\": 1718996333\n    },\n    \"timezone\": 7200,\n    \"id\": 3068799,\n    \"name\": \"Ostrava\",\n    \"cod\": 200\n}"
+				}
+			]
+		},
+		{
+			"name": "02 · Souřadnice → název místa",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.openweathermap.org/geo/1.0/reverse?lat=49.835556&lon=18.2925&appid={{OPENWEATHER_API_KEY}}",
+					"protocol": "https",
+					"host": [
+						"api",
+						"openweathermap",
+						"org"
+					],
+					"path": [
+						"geo",
+						"1.0",
+						"reverse"
+					],
+					"query": [
+						{
+							"key": "lat",
+							"value": "49.835556"
+						},
+						{
+							"key": "lon",
+							"value": "18.2925"
+						},
+						{
+							"key": "appid",
+							"value": "{{OPENWEATHER_API_KEY}}"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Geokodování",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://api.openweathermap.org/geo/1.0/reverse?lat=49.835556&lon=18.2925&appid={{OPENWEATHER_API_KEY}}",
+							"protocol": "http",
+							"host": [
+								"api",
+								"openweathermap",
+								"org"
+							],
+							"path": [
+								"geo",
+								"1.0",
+								"reverse"
+							],
+							"query": [
+								{
+									"key": "lat",
+									"value": "49.835556"
+								},
+								{
+									"key": "lon",
+									"value": "18.2925"
+								},
+								{
+									"key": "appid",
+									"value": "{{OPENWEATHER_API_KEY}}"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Server",
+							"value": "openresty"
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 21 Jun 2024 17:22:56 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "681"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "X-Cache-Key",
+							"value": "/geo/1.0/reverse?lat=49.84&lon=18.29"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Access-Control-Allow-Methods",
+							"value": "GET, POST"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"name\": \"Ostrava\",\n        \"local_names\": {\n            \"cs\": \"Ostrava\",\n            \"be\": \"Острава\",\n            \"he\": \"אוסטרבה\",\n            \"uk\": \"Острава\",\n            \"pl\": \"Ostrawa\",\n            \"el\": \"Οστράβα\",\n            \"bg\": \"Острава\",\n            \"ko\": \"오스트라바\",\n            \"tg\": \"Острава\",\n            \"ja\": \"オストラヴァ\",\n            \"la\": \"Ostravia\",\n            \"fa\": \"استراوا\",\n            \"ur\": \"اوستراوا\",\n            \"mr\": \"ओस्त्राव्हा\",\n            \"ru\": \"Острава\",\n            \"th\": \"ออสตราวา\",\n            \"ka\": \"ოსტრავა\",\n            \"ar\": \"أوسترافا\",\n            \"zh\": \"俄斯特拉发\",\n            \"kk\": \"Острава\",\n            \"ce\": \"Острава\",\n            \"mk\": \"Острава\",\n            \"sr\": \"Острава\",\n            \"de\": \"Ostrau\",\n            \"ps\": \"اوستراوا\"\n        },\n        \"lat\": 49.8349139,\n        \"lon\": 18.2820084,\n        \"country\": \"CZ\",\n        \"state\": \"Moravia-Silesia\"\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "03 · One Call · desetinná tečka",
 			"request": {
 				"method": "GET",
 				"header": [],
@@ -123,7 +353,7 @@
 			]
 		},
 		{
-			"name": "https://api.openweathermap.org/data/3.0/onecall?lat=49,32&lon=17,56&appid={{OPENWEATHER_API_KEY}}",
+			"name": "04 · One Call · test desetinné čárky",
 			"request": {
 				"auth": {
 					"type": "bearer",
@@ -414,12 +644,12 @@
 			]
 		},
 		{
-			"name": "Přehled o počasí",
+			"name": "05 · One Call · český popis počasí",
 			"request": {
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "https://api.openweathermap.org/data/2.5/weather?lat=49.835556&lon=18.2925&appid={{OPENWEATHER_API_KEY}}",
+					"raw": "https://api.openweathermap.org/data/3.0/onecall?lat=49.835556&lon=18.2925&appid={{OPENWEATHER_API_KEY}}&lang=cz",
 					"protocol": "https",
 					"host": [
 						"api",
@@ -428,8 +658,8 @@
 					],
 					"path": [
 						"data",
-						"2.5",
-						"weather"
+						"3.0",
+						"onecall"
 					],
 					"query": [
 						{
@@ -443,18 +673,22 @@
 						{
 							"key": "appid",
 							"value": "{{OPENWEATHER_API_KEY}}"
+						},
+						{
+							"key": "lang",
+							"value": "cz"
 						}
 					]
 				}
 			},
 			"response": [
 				{
-					"name": "https://api.openweathermap.org/data/2.5/weather?lat=49.835556&lon=18.2925&appid={{OPENWEATHER_API_KEY}}",
+					"name": "vICEJAZYČNÁ PODPORA",
 					"originalRequest": {
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "https://api.openweathermap.org/data/2.5/weather?lat=49.835556&lon=18.2925&appid={{OPENWEATHER_API_KEY}}",
+							"raw": "https://api.openweathermap.org/data/3.0/onecall?lat={lat}&lon={lon}&lang={lang}",
 							"protocol": "https",
 							"host": [
 								"api",
@@ -463,27 +697,27 @@
 							],
 							"path": [
 								"data",
-								"2.5",
-								"weather"
+								"3.0",
+								"onecall"
 							],
 							"query": [
 								{
 									"key": "lat",
-									"value": "49.835556"
+									"value": "{lat}"
 								},
 								{
 									"key": "lon",
-									"value": "18.2925"
+									"value": "{lon}"
 								},
 								{
-									"key": "appid",
-									"value": "{{OPENWEATHER_API_KEY}}"
+									"key": "lang",
+									"value": "{lang}"
 								}
 							]
 						}
 					},
-					"status": "OK",
-					"code": 200,
+					"status": "Unauthorized",
+					"code": 401,
 					"_postman_previewlanguage": "json",
 					"header": [
 						{
@@ -492,7 +726,7 @@
 						},
 						{
 							"key": "Date",
-							"value": "Fri, 21 Jun 2024 17:21:58 GMT"
+							"value": "Fri, 21 Jun 2024 17:19:16 GMT"
 						},
 						{
 							"key": "Content-Type",
@@ -500,7 +734,7 @@
 						},
 						{
 							"key": "Content-Length",
-							"value": "518"
+							"value": "338"
 						},
 						{
 							"key": "Connection",
@@ -508,7 +742,7 @@
 						},
 						{
 							"key": "X-Cache-Key",
-							"value": "/data/2.5/weather?lat=49.84&lon=18.29"
+							"value": "/data/3.0/onecall?lang={lang}&lat=&lon="
 						},
 						{
 							"key": "Access-Control-Allow-Origin",
@@ -524,12 +758,12 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"coord\": {\n        \"lon\": 18.2925,\n        \"lat\": 49.8356\n    },\n    \"weather\": [\n        {\n            \"id\": 801,\n            \"main\": \"Clouds\",\n            \"description\": \"few clouds\",\n            \"icon\": \"02d\"\n        }\n    ],\n    \"base\": \"stations\",\n    \"main\": {\n        \"temp\": 302.11,\n        \"feels_like\": 303.82,\n        \"temp_min\": 300.65,\n        \"temp_max\": 303.01,\n        \"pressure\": 1010,\n        \"humidity\": 58,\n        \"sea_level\": 1010,\n        \"grnd_level\": 983\n    },\n    \"visibility\": 10000,\n    \"wind\": {\n        \"speed\": 1.97,\n        \"deg\": 194,\n        \"gust\": 4.32\n    },\n    \"clouds\": {\n        \"all\": 17\n    },\n    \"dt\": 1718990518,\n    \"sys\": {\n        \"type\": 2,\n        \"id\": 47767,\n        \"country\": \"CZ\",\n        \"sunrise\": 1718937504,\n        \"sunset\": 1718996333\n    },\n    \"timezone\": 7200,\n    \"id\": 3068799,\n    \"name\": \"Ostrava\",\n    \"cod\": 200\n}"
+					"body": "{\n    \"cod\": 401,\n    \"message\": \"Please note that using One Call 3.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathermap.org/faq#error401 for more info.\"\n}"
 				}
 			]
 		},
 		{
-			"name": "Denni agregace",
+			"name": "06 · Denní souhrn · 21. 6. 2024",
 			"request": {
 				"method": "GET",
 				"header": [],
@@ -654,7 +888,7 @@
 			]
 		},
 		{
-			"name": "https://api.openweathermap.org/data/3.0/onecall/day_summary?lat=49.835556&lon=18.2925&date=2021-06-24&appid={{OPENWEATHER_API_KEY}}",
+			"name": "07 · Denní souhrn · Ostrava 24. 6. 2021",
 			"request": {
 				"method": "GET",
 				"header": [],
@@ -779,7 +1013,7 @@
 			]
 		},
 		{
-			"name": "Aktual, minut., hodinove, 48h, nastavení datumu",
+			"name": "08 · Denní souhrn · Ostrava 20. 6. 2024",
 			"request": {
 				"method": "GET",
 				"header": [],
@@ -904,7 +1138,7 @@
 			]
 		},
 		{
-			"name": "Udaje o počasí (časové razítko)",
+			"name": "09 · Historické počasí · časové razítko",
 			"request": {
 				"method": "GET",
 				"header": [],
@@ -1025,236 +1259,6 @@
 					],
 					"cookie": [],
 					"body": "{\n    \"lat\": 49.8356,\n    \"lon\": 18.2925,\n    \"timezone\": \"Europe/Prague\",\n    \"timezone_offset\": 7200,\n    \"data\": [\n        {\n            \"dt\": 1718956800,\n            \"sunrise\": 1718937504,\n            \"sunset\": 1718996333,\n            \"temp\": 297.84,\n            \"feels_like\": 297.96,\n            \"pressure\": 1017,\n            \"humidity\": 61,\n            \"dew_point\": 289.82,\n            \"uvi\": 4.84,\n            \"clouds\": 5,\n            \"visibility\": 10000,\n            \"wind_speed\": 0.55,\n            \"wind_deg\": 195,\n            \"wind_gust\": 1.94,\n            \"weather\": [\n                {\n                    \"id\": 800,\n                    \"main\": \"Clear\",\n                    \"description\": \"clear sky\",\n                    \"icon\": \"01d\"\n                }\n            ]\n        }\n    ]\n}"
-				}
-			]
-		},
-		{
-			"name": "Geokodování",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "http://api.openweathermap.org/geo/1.0/reverse?lat=49.835556&lon=18.2925&appid={{OPENWEATHER_API_KEY}}",
-					"protocol": "http",
-					"host": [
-						"api",
-						"openweathermap",
-						"org"
-					],
-					"path": [
-						"geo",
-						"1.0",
-						"reverse"
-					],
-					"query": [
-						{
-							"key": "lat",
-							"value": "49.835556"
-						},
-						{
-							"key": "lon",
-							"value": "18.2925"
-						},
-						{
-							"key": "appid",
-							"value": "{{OPENWEATHER_API_KEY}}"
-						}
-					]
-				}
-			},
-			"response": [
-				{
-					"name": "Geokodování",
-					"originalRequest": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "http://api.openweathermap.org/geo/1.0/reverse?lat=49.835556&lon=18.2925&appid={{OPENWEATHER_API_KEY}}",
-							"protocol": "http",
-							"host": [
-								"api",
-								"openweathermap",
-								"org"
-							],
-							"path": [
-								"geo",
-								"1.0",
-								"reverse"
-							],
-							"query": [
-								{
-									"key": "lat",
-									"value": "49.835556"
-								},
-								{
-									"key": "lon",
-									"value": "18.2925"
-								},
-								{
-									"key": "appid",
-									"value": "{{OPENWEATHER_API_KEY}}"
-								}
-							]
-						}
-					},
-					"status": "OK",
-					"code": 200,
-					"_postman_previewlanguage": "json",
-					"header": [
-						{
-							"key": "Server",
-							"value": "openresty"
-						},
-						{
-							"key": "Date",
-							"value": "Fri, 21 Jun 2024 17:22:56 GMT"
-						},
-						{
-							"key": "Content-Type",
-							"value": "application/json; charset=utf-8"
-						},
-						{
-							"key": "Content-Length",
-							"value": "681"
-						},
-						{
-							"key": "Connection",
-							"value": "keep-alive"
-						},
-						{
-							"key": "X-Cache-Key",
-							"value": "/geo/1.0/reverse?lat=49.84&lon=18.29"
-						},
-						{
-							"key": "Access-Control-Allow-Origin",
-							"value": "*"
-						},
-						{
-							"key": "Access-Control-Allow-Credentials",
-							"value": "true"
-						},
-						{
-							"key": "Access-Control-Allow-Methods",
-							"value": "GET, POST"
-						}
-					],
-					"cookie": [],
-					"body": "[\n    {\n        \"name\": \"Ostrava\",\n        \"local_names\": {\n            \"cs\": \"Ostrava\",\n            \"be\": \"Острава\",\n            \"he\": \"אוסטרבה\",\n            \"uk\": \"Острава\",\n            \"pl\": \"Ostrawa\",\n            \"el\": \"Οστράβα\",\n            \"bg\": \"Острава\",\n            \"ko\": \"오스트라바\",\n            \"tg\": \"Острава\",\n            \"ja\": \"オストラヴァ\",\n            \"la\": \"Ostravia\",\n            \"fa\": \"استراوا\",\n            \"ur\": \"اوستراوا\",\n            \"mr\": \"ओस्त्राव्हा\",\n            \"ru\": \"Острава\",\n            \"th\": \"ออสตราวา\",\n            \"ka\": \"ოსტრავა\",\n            \"ar\": \"أوسترافا\",\n            \"zh\": \"俄斯特拉发\",\n            \"kk\": \"Острава\",\n            \"ce\": \"Острава\",\n            \"mk\": \"Острава\",\n            \"sr\": \"Острава\",\n            \"de\": \"Ostrau\",\n            \"ps\": \"اوستراوا\"\n        },\n        \"lat\": 49.8349139,\n        \"lon\": 18.2820084,\n        \"country\": \"CZ\",\n        \"state\": \"Moravia-Silesia\"\n    }\n]"
-				}
-			]
-		},
-		{
-			"name": "vICEJAZYČNÁ PODPORA",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://api.openweathermap.org/data/3.0/onecall?lat={lat}&lon={lon}&lang={lang}",
-					"protocol": "https",
-					"host": [
-						"api",
-						"openweathermap",
-						"org"
-					],
-					"path": [
-						"data",
-						"3.0",
-						"onecall"
-					],
-					"query": [
-						{
-							"key": "lat",
-							"value": "{lat}"
-						},
-						{
-							"key": "lon",
-							"value": "{lon}"
-						},
-						{
-							"key": "lang",
-							"value": "{lang}"
-						}
-					]
-				}
-			},
-			"response": [
-				{
-					"name": "vICEJAZYČNÁ PODPORA",
-					"originalRequest": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "https://api.openweathermap.org/data/3.0/onecall?lat={lat}&lon={lon}&lang={lang}",
-							"protocol": "https",
-							"host": [
-								"api",
-								"openweathermap",
-								"org"
-							],
-							"path": [
-								"data",
-								"3.0",
-								"onecall"
-							],
-							"query": [
-								{
-									"key": "lat",
-									"value": "{lat}"
-								},
-								{
-									"key": "lon",
-									"value": "{lon}"
-								},
-								{
-									"key": "lang",
-									"value": "{lang}"
-								}
-							]
-						}
-					},
-					"status": "Unauthorized",
-					"code": 401,
-					"_postman_previewlanguage": "json",
-					"header": [
-						{
-							"key": "Server",
-							"value": "openresty"
-						},
-						{
-							"key": "Date",
-							"value": "Fri, 21 Jun 2024 17:19:16 GMT"
-						},
-						{
-							"key": "Content-Type",
-							"value": "application/json; charset=utf-8"
-						},
-						{
-							"key": "Content-Length",
-							"value": "338"
-						},
-						{
-							"key": "Connection",
-							"value": "keep-alive"
-						},
-						{
-							"key": "X-Cache-Key",
-							"value": "/data/3.0/onecall?lang={lang}&lat=&lon="
-						},
-						{
-							"key": "Access-Control-Allow-Origin",
-							"value": "*"
-						},
-						{
-							"key": "Access-Control-Allow-Credentials",
-							"value": "true"
-						},
-						{
-							"key": "Access-Control-Allow-Methods",
-							"value": "GET, POST"
-						}
-					],
-					"cookie": [],
-					"body": "{\n    \"cod\": 401,\n    \"message\": \"Please note that using One Call 3.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathermap.org/faq#error401 for more info.\"\n}"
 				}
 			]
 		}
