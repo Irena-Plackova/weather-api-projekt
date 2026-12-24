@@ -1,0 +1,5 @@
+# Local configuration and Postman exports that may contain secrets
+.env
+.env.*
+!.env.example
+*.local.postman_environment.json

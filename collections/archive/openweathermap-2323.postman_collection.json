@@ -13,7 +13,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "https://api.openweathermap.org/data/3.0/onecall?lat=33.44&lon=-94.04&appid=8b222900a28e1250420c1d6d8786aec5",
+					"raw": "https://api.openweathermap.org/data/3.0/onecall?lat=33.44&lon=-94.04&appid={{OPENWEATHER_API_KEY}}",
 					"protocol": "https",
 					"host": [
 						"api",
@@ -36,7 +36,7 @@
 						},
 						{
 							"key": "appid",
-							"value": "8b222900a28e1250420c1d6d8786aec5"
+							"value": "{{OPENWEATHER_API_KEY}}"
 						}
 					]
 				}
@@ -44,14 +44,14 @@
 			"response": []
 		},
 		{
-			"name": "https://api.openweathermap.org/data/3.0/onecall?lat=49,32&lon=17,56&appid=8b222900a28e1250420c1d6d8786aec5",
+			"name": "https://api.openweathermap.org/data/3.0/onecall?lat=49,32&lon=17,56&appid={{OPENWEATHER_API_KEY}}",
 			"request": {
 				"auth": {
 					"type": "bearer",
 					"bearer": [
 						{
 							"key": "token",
-							"value": "8b222900a28e1250420c1d6d8786aec5",
+							"value": "{{OPENWEATHER_API_KEY}}",
 							"type": "string"
 						}
 					]
@@ -59,7 +59,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "https://api.openweathermap.org/data/3.0/onecall?lat=49,32&lon=17,56&appid=8b222900a28e1250420c1d6d8786aec5",
+					"raw": "https://api.openweathermap.org/data/3.0/onecall?lat=49,32&lon=17,56&appid={{OPENWEATHER_API_KEY}}",
 					"protocol": "https",
 					"host": [
 						"api",
@@ -82,19 +82,19 @@
 						},
 						{
 							"key": "appid",
-							"value": "8b222900a28e1250420c1d6d8786aec5"
+							"value": "{{OPENWEATHER_API_KEY}}"
 						}
 					]
 				}
 			},
 			"response": [
 				{
-					"name": "https://api.openweathermap.org/data/3.0/onecall/timemachine?lat=49.835556&lon=18.2925&dt=1718956800&appid=8b222900a28e1250420c1d6d8786aec5",
+					"name": "https://api.openweathermap.org/data/3.0/onecall/timemachine?lat=49.835556&lon=18.2925&dt=1718956800&appid={{OPENWEATHER_API_KEY}}",
 					"originalRequest": {
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "https://api.openweathermap.org/data/3.0/onecall/timemachine?lat=49.835556&lon=18.2925&dt=1718956800&appid=8b222900a28e1250420c1d6d8786aec5",
+							"raw": "https://api.openweathermap.org/data/3.0/onecall/timemachine?lat=49.835556&lon=18.2925&dt=1718956800&appid={{OPENWEATHER_API_KEY}}",
 							"protocol": "https",
 							"host": [
 								"api",
@@ -122,7 +122,7 @@
 								},
 								{
 									"key": "appid",
-									"value": "8b222900a28e1250420c1d6d8786aec5"
+									"value": "{{OPENWEATHER_API_KEY}}"
 								}
 							]
 						}
@@ -172,12 +172,12 @@
 					"body": "{\n    \"lat\": 49.8356,\n    \"lon\": 18.2925,\n    \"timezone\": \"Europe/Prague\",\n    \"timezone_offset\": 7200,\n    \"data\": [\n        {\n            \"dt\": 1718956800,\n            \"sunrise\": 1718937504,\n            \"sunset\": 1718996333,\n            \"temp\": 297.84,\n            \"feels_like\": 297.96,\n            \"pressure\": 1017,\n            \"humidity\": 61,\n            \"dew_point\": 289.82,\n            \"uvi\": 4.84,\n            \"clouds\": 5,\n            \"visibility\": 10000,\n            \"wind_speed\": 0.55,\n            \"wind_deg\": 195,\n            \"wind_gust\": 1.94,\n            \"weather\": [\n                {\n                    \"id\": 800,\n                    \"main\": \"Clear\",\n                    \"description\": \"clear sky\",\n                    \"icon\": \"01d\"\n                }\n            ]\n        }\n    ]\n}"
 				},
 				{
-					"name": "https://api.openweathermap.org/data/3.0/onecall/timemachine?lat=49.835556&lon=18.2925&dt=1718956800&appid=8b222900a28e1250420c1d6d8786aec5",
+					"name": "https://api.openweathermap.org/data/3.0/onecall/timemachine?lat=49.835556&lon=18.2925&dt=1718956800&appid={{OPENWEATHER_API_KEY}}",
 					"originalRequest": {
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "https://api.openweathermap.org/data/3.0/onecall/timemachine?lat=49.835556&lon=18.2925&dt=1718956800&appid=8b222900a28e1250420c1d6d8786aec5",
+							"raw": "https://api.openweathermap.org/data/3.0/onecall/timemachine?lat=49.835556&lon=18.2925&dt=1718956800&appid={{OPENWEATHER_API_KEY}}",
 							"protocol": "https",
 							"host": [
 								"api",
@@ -205,7 +205,7 @@
 								},
 								{
 									"key": "appid",
-									"value": "8b222900a28e1250420c1d6d8786aec5"
+									"value": "{{OPENWEATHER_API_KEY}}"
 								}
 							]
 						}
@@ -262,7 +262,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "https://api.openweathermap.org/data/2.5/weather?lat=49.835556&lon=18.2925&appid=8b222900a28e1250420c1d6d8786aec5",
+					"raw": "https://api.openweathermap.org/data/2.5/weather?lat=49.835556&lon=18.2925&appid={{OPENWEATHER_API_KEY}}",
 					"protocol": "https",
 					"host": [
 						"api",
@@ -285,7 +285,7 @@
 						},
 						{
 							"key": "appid",
-							"value": "8b222900a28e1250420c1d6d8786aec5"
+							"value": "{{OPENWEATHER_API_KEY}}"
 						}
 					]
 				}
@@ -298,7 +298,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "https://api.openweathermap.org/data/3.0/onecall/day_summary?appid=8b222900a28e1250420c1d6d8786aec5&lat=48.806114&lon=16.969637&date=2021-06-24",
+					"raw": "https://api.openweathermap.org/data/3.0/onecall/day_summary?appid={{OPENWEATHER_API_KEY}}&lat=48.806114&lon=16.969637&date=2021-06-24",
 					"protocol": "https",
 					"host": [
 						"api",
@@ -314,7 +314,7 @@
 					"query": [
 						{
 							"key": "appid",
-							"value": "8b222900a28e1250420c1d6d8786aec5"
+							"value": "{{OPENWEATHER_API_KEY}}"
 						},
 						{
 							"key": "lat",
@@ -334,12 +334,12 @@
 			"response": []
 		},
 		{
-			"name": "https://api.openweathermap.org/data/3.0/onecall/day_summary?lat=49.835556&lon=18.2925&date=2021-06-24&appid=8b222900a28e1250420c1d6d8786aec5",
+			"name": "https://api.openweathermap.org/data/3.0/onecall/day_summary?lat=49.835556&lon=18.2925&date=2021-06-24&appid={{OPENWEATHER_API_KEY}}",
 			"request": {
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "https://api.openweathermap.org/data/3.0/onecall/day_summary?lat=49.835556&lon=18.2925&date=2021-06-24&appid=8b222900a28e1250420c1d6d8786aec5",
+					"raw": "https://api.openweathermap.org/data/3.0/onecall/day_summary?lat=49.835556&lon=18.2925&date=2021-06-24&appid={{OPENWEATHER_API_KEY}}",
 					"protocol": "https",
 					"host": [
 						"api",
@@ -367,7 +367,7 @@
 						},
 						{
 							"key": "appid",
-							"value": "8b222900a28e1250420c1d6d8786aec5"
+							"value": "{{OPENWEATHER_API_KEY}}"
 						}
 					]
 				}
@@ -380,7 +380,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "https://api.openweathermap.org/data/3.0/onecall/day_summary?lat=49.835556&lon=18.2925&date=2024-06-20&appid=8b222900a28e1250420c1d6d8786aec5",
+					"raw": "https://api.openweathermap.org/data/3.0/onecall/day_summary?lat=49.835556&lon=18.2925&date=2024-06-20&appid={{OPENWEATHER_API_KEY}}",
 					"protocol": "https",
 					"host": [
 						"api",
@@ -408,7 +408,7 @@
 						},
 						{
 							"key": "appid",
-							"value": "8b222900a28e1250420c1d6d8786aec5"
+							"value": "{{OPENWEATHER_API_KEY}}"
 						}
 					]
 				}
@@ -421,7 +421,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "https://api.openweathermap.org/data/3.0/onecall/timemachine?lat=49.835556&lon=18.2925&dt=1718956800&appid=8b222900a28e1250420c1d6d8786aec5",
+					"raw": "https://api.openweathermap.org/data/3.0/onecall/timemachine?lat=49.835556&lon=18.2925&dt=1718956800&appid={{OPENWEATHER_API_KEY}}",
 					"protocol": "https",
 					"host": [
 						"api",
@@ -449,7 +449,7 @@
 						},
 						{
 							"key": "appid",
-							"value": "8b222900a28e1250420c1d6d8786aec5"
+							"value": "{{OPENWEATHER_API_KEY}}"
 						}
 					]
 				}
@@ -462,7 +462,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://api.openweathermap.org/geo/1.0/reverse?lat=49.835556&lon=18.2925&appid=8b222900a28e1250420c1d6d8786aec5",
+					"raw": "http://api.openweathermap.org/geo/1.0/reverse?lat=49.835556&lon=18.2925&appid={{OPENWEATHER_API_KEY}}",
 					"protocol": "http",
 					"host": [
 						"api",
@@ -485,7 +485,7 @@
 						},
 						{
 							"key": "appid",
-							"value": "8b222900a28e1250420c1d6d8786aec5"
+							"value": "{{OPENWEATHER_API_KEY}}"
 						}
 					]
 				}
@@ -527,6 +527,13 @@
 				}
 			},
 			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "OPENWEATHER_API_KEY",
+			"value": "",
+			"type": "string"
 		}
 	]
 }
